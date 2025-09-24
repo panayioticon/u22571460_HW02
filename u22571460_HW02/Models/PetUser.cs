@@ -5,7 +5,7 @@ using System.Web;
 
 namespace u22571460_HW02.Models
 {
-    public class User
+    public class PetUser
     {
         public int UserID { get; set; }
         public string FirstName { get; set; }

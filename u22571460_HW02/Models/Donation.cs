@@ -9,7 +9,7 @@ namespace u22571460_HW02.Models
     {
         public int DonationID {  get; set; }
         public int UserID {  get; set; }
-        public Decimal Amount {  get; set; }
+        public decimal Amount {  get; set; }
         public DateTime DonationDate { get; set; }
     }
 }

@@ -5,7 +5,7 @@ using System.Web;
 
 namespace u22571460_HW02.Models
 {
-    public class Location
+    public class PetLocation
     {
         public int LocationID { get; set; }
         public string LocationName { get; set; }
