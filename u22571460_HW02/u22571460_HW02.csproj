@@ -133,6 +133,7 @@
     <Compile Include="Models\PetType.cs" />
     <Compile Include="Models\PetStatus.cs" />
     <Compile Include="Models\PetUser.cs" />
+    <Compile Include="Models\PetViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
