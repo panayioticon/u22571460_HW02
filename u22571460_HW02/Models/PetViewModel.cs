@@ -38,4 +38,29 @@ namespace u22571460_HW02.Models
 
         public List<PetView> Pets { get; set; } = new List<PetView>();
     }
+
+    public class AdoptViewModel
+    {
+        public PetView Pet { get; set; }
+        public int SelectedUserId { get; set; }
+        public List<PetUser> Users { get; set; } = new List<PetUser>();
+
+    }
+
+    public class PostViewModel
+    {
+        public Pet Pet { get; set; }
+        public int SelectedUserId { get; set; }
+        public List<PetUser> Users { get; set; } = new List<PetUser>();
+
+        //dropdowns
+        public List<PetType> Types { get; set; }
+        public List<Breed> Breeds { get; set; }
+        public List<PetLocation> Locations { get; set; }
+        public List<string> Genders { get; set; }
+
+        public int? SelectedTypeId { get; set; }
+        public int? SelectedBreedId { get; set; }
+        public int? SelectedLocationId { get; set; }
+    }
 }

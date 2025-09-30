@@ -1,0 +1,76 @@
+﻿@model u22571460_HW02.Models.AdoptViewModel
+@{
+    ViewBag.Title = "Adopt";
+}
+
+<div class="container">
+    <h1>@Model.Pet.PetName</h1>
+    <p>I'm looking for a dream home</p>
+
+    <div class="row">
+        <div class="col-4">
+            <p><strong>Location:</strong> @Model.Pet.LocationName</p>
+            <p><strong>Age:</strong> @Model.Pet.Age</p>
+            <p><strong>Weight:</strong> @Model.Pet.PetWeight kg</p>
+            <p><strong>Gender:</strong> @Model.Pet.Gender</p>
+        </div>
+        <div class="col-8">
+            <img src="@Url.Content(Model.Pet.PetImage)" alt="@Model.Pet.PetName" class="img-fluid rounded" />
+        </div>
+    </div>
+    <div>
+        <h4>My Story</h4>
+        <p>@Model.Pet.PetDescription</p>
+    </div>
+</div>
+
+
+@using (Html.BeginForm("Adopt", "Home", FormMethod.Post))
+{
+    @Html.HiddenFor(m=>m.Pet.PetID)
+    <div>
+        @Html.LabelFor(m=>m.SelectedUserId, "User Name")
+        <select id="UserId" name="SelectedUserId" class="form-control">
+            <option value="">-- Select User --</option>
+            @foreach (var u in Model.Users)
+            {
+                <option value="@u.UserID" data-phone="@u.PhoneNum">
+                    @u.FirstName @u.LastName
+                </option>
+            }
+        </select>
+    </div>
+    <div>
+        <label for="PhoneId">Phone Number</label>
+        <select id="PhoneId" class="form-control" disabled>
+            <option value="">-- Select Phone --</option>
+        </select>
+    </div>
+    <div><button type="submit" class="btn btn-primary">Adopt Now</button></div>
+}
+@section scripts{
+    <script>
+        document.getElementById("UserId").addEventListener("change", function () {
+            const dropdown = document.getElementById("PhoneId");
+            dropdown.innerHTML = "";
+
+            var selected = this.options[this.selectedIndex];
+            var phone = selected.getAttribute("data-phone");
+
+            if (phone) {
+                dropdown.disabled = false;
+                var option = document.createElement("option");
+                option.value = phone;
+                option.textContent = phone;
+                dropdown.appendChild(option);
+            } else {
+
+            }
+        });
+
+
+
+    </script>
+    
+    
+    }
