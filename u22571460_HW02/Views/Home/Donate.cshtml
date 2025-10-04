@@ -1,0 +1,82 @@
+﻿@model u22571460_HW02.Models.DonateViewModel
+@{
+    ViewBag.Title = "Donate";
+}
+
+<h2>Donate</h2>
+@using (Html.BeginForm("Donate", "Home", FormMethod.Post))
+{
+    <div class="row">
+        <div class="col-3">
+            <div>
+                <h2>Donate Now!</h2>
+                <h3>Help us reach our goal</h3>
+            </div>
+            <div class="col-9">
+                <div>
+                    @Html.LabelFor(m => m.SelectedUserId, "User Name")
+                    <select id="UserId" name="SelectedUserId" class="form-control">
+                        <option value="">-- Select User --</option>
+                        @foreach (var u in Model.Users)
+                        {
+                            <option value="@u.UserID" data-phone="@u.PhoneNum">
+                                @u.FirstName @u.LastName
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label for="PhoneId">Phone Number</label>
+                    <select id="PhoneId" class="form-control" disabled>
+                        <option value="">-- Select Phone --</option>
+                    </select>
+                </div>
+                <div>
+                    @Html.LabelFor(m=>m.Donation.Amount,"Amount")
+                    @Html.TextBoxFor(m=>m.Donation.Amount, new { @class = "form-control", type = "number" })
+                </div>
+                <div><button type="submit" class="btn btn-primary">Donate</button></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-3">
+            <div>@Model.Total raised towards our goal</div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-3">
+            <div class="progress" style="height: 24px;">
+                <div id="goalBar" class="progress-bar" role="progressbar"
+                     style="width:@Model.Percent;"
+                     aria-valuenow="@Model.Percent" aria-valuemin="0" aria-valuemax="100">
+                    @Model.Percent%
+                </div>
+            </div>
+        </div>
+    </div>
+}
+@section scripts{
+    <script>
+        document.getElementById("UserId").addEventListener("change", function () {
+            const dropdown = document.getElementById("PhoneId");
+            dropdown.innerHTML = "";
+
+            var selected = this.options[this.selectedIndex];
+            var phone = selected.getAttribute("data-phone");
+
+            if (phone) {
+                dropdown.disabled = false;
+                var option = document.createElement("option");
+                option.value = phone;
+                option.textContent = phone;
+                dropdown.appendChild(option);
+            } else {
+
+            }
+        });
+
+
+
+    </script>
+}

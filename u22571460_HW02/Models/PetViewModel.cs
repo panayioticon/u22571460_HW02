@@ -63,4 +63,13 @@ namespace u22571460_HW02.Models
         public int? SelectedBreedId { get; set; }
         public int? SelectedLocationId { get; set; }
     }
+    public class DonateViewModel
+    {
+        public Donation Donation { get; set; }
+        public int SelectedUserId { get; set; }
+        public List<PetUser> Users { get; set; }
+        public decimal Goal {  get; set; }
+        public decimal Total {  get; set; }
+        public decimal Percent { get; set; }
+    }
 }

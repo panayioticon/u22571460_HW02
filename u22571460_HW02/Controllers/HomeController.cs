@@ -406,7 +406,40 @@ WHERE  p.PetID = @PetID;";
 
         public ActionResult Donate()
         {
-            return View();
+            var vm = new DonateViewModel();
+            vm.Users = LoadUsers();
+            vm.Goal = 50000;
+            vm.Total = GetTotal();
+            vm.Percent = vm.Total / vm.Goal * 100;
+            return View(vm);
+        }
+
+        public decimal GetTotal()
+        {
+            string sql = "SELECT SUM(Amount) FROM Donation";
+            using (var con = new SqlConnection(connStr))
+            using (var cmd = new SqlCommand(sql, con))
+            {
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult Donate(DonateViewModel vm)
+        {
+            using(var con = new SqlConnection(connStr))
+            using (var cmd = new SqlCommand(@"INSERT INTO Donation(UserID, Amount, DonationDate) 
+                                          VALUES(@uid, @amt, GETDATE())", con))
+            {
+                cmd.Parameters.AddWithValue("@uid", vm.SelectedUserId);
+                cmd.Parameters.AddWithValue("@amt", vm.Donation.Amount);
+                
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+
+            return RedirectToAction("Donate");
         }
     }
 }
