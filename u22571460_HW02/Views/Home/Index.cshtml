@@ -2,33 +2,54 @@
 @{
     ViewBag.Title = "Home";
 }
+<div class="rp-page">
+    <div class="rp-strip" style="border-bottom: 1px solid black;"><strong>RescuePet Pty (Ltd)</strong></div>
+    <h1 class="count-number" style="text-align:center;">Adopt Love, Foster Happiness.</h1>
+    <p class="rp-sub" style="text-align:center">Find a soulmate today,dont wait!</p>
+    <div class="grid-hero">
+        <div>
+            <div class="desc">
+                <div class="desc-title">What we do?</div>
+                <p class="desc-body">
+                    At RescuePet, we believe every animal deserves a loving home. We connect caring adopters with pets in need — making the journey simple, transparent, and full of heart.
+                </p>
+            </div>
 
-<h2>RescuePet</h2>
-<p>Pets Adopted: @Model.AdoptedCount</p>
-<h3>Recent Adoptions:</h3>
-@if (Model.RecentAdoptions != null && Model.RecentAdoptions.Count > 0)
-{
-    <table border="1" cellpadding="6" cellspacing="0">
-        <thead>
-            <tr>
-                <th>Pet</th>
-                <th>Adopted By</th>
-                <th>Date</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var row in Model.RecentAdoptions)
-            {
-                <tr>
-                    <td>@row.PetName</td>
-                    <td>@row.UserName</td>
-                    <td>@row.AdoptionDate.ToString("yyyy-MM-dd")</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
-else
-{
-    <p>No adoptions yet.</p>
-}
+            <div class="count-row">
+                <div class="count-number">@Model.AdoptedCount</div>
+                <div class="count-label">Pets Homed</div>
+            </div>
+
+
+            <div class="card adoptions-card mt-24">
+                <div class="card-header">Recent Adoptions</div>
+                @if (Model.RecentAdoptions != null && Model.RecentAdoptions.Count > 0)
+                {
+                    <ul class="adopt-list">
+                        @foreach (var row in Model.RecentAdoptions)
+                        {
+                            <li class="adopt-item">
+                                <strong style="color: #e08a22;">@row.PetName</strong> adopted by <strong style="color: #e08a22;">@row.UserName</strong>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p>No adoptions yet.</p>
+                }
+            </div>
+        </div>
+        <div class="rp-hero-right">
+            <div class="hero-card">
+                <img src="~/Images/homepage.jpeg" alt="Happy dog" />
+            </div>
+            <div class="mt-16" >
+                <a href="@Url.Action("Pets", "Home")" class="btn-primary">Browse Pets →</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

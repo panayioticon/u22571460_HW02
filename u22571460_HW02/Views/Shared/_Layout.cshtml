@@ -6,9 +6,10 @@
     <title>@ViewBag.Title - My ASP.NET Application</title>
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
+    <link rel="stylesheet" href="~/Content/rescuepet.css" />
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm rp-nav">
         <div class="container">
             <img src="@Url.Content("~/Images/logo.jpg")" style="height:75px  " />
             @Html.ActionLink("RescuePet", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })

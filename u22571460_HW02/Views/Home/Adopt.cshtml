@@ -3,51 +3,68 @@
     ViewBag.Title = "Adopt";
 }
 
-<div class="container">
-    <h1>@Model.Pet.PetName</h1>
-    <p>I'm looking for a dream home</p>
+<div class="rp-page">
+    <div class="rp-strip" style="border-bottom: 1px solid black;"><strong>RescuePet Pty (Ltd)</strong></div>
+    <h1 class="count-number" style="text-align:center;">Hi, I'm @Model.Pet.PetName</h1>
+    <p class="rp-sub" style="text-align:center">I'm looking for a dream home</p>
+    <div class="grid-hero">
+        <div>
+            <div class="desc">
+                <div class="desc-title">My Story</div>
+                <p class="desc-body">
+                    @Model.Pet.PetDescription
+                </p>
+            </div>
 
-    <div class="row">
-        <div class="col-4">
-            <p><strong>Location:</strong> @Model.Pet.LocationName</p>
-            <p><strong>Age:</strong> @Model.Pet.Age</p>
-            <p><strong>Weight:</strong> @Model.Pet.PetWeight kg</p>
-            <p><strong>Gender:</strong> @Model.Pet.Gender</p>
+            <div class="count-row">
+                <div class="col-4">
+                    <p><strong>Location:</strong> @Model.Pet.LocationName</p>
+                    <p><strong>Age:</strong> @Model.Pet.Age</p>
+                    <p><strong>Weight:</strong> @Model.Pet.PetWeight kg</p>
+                    <p><strong>Gender:</strong> @Model.Pet.Gender</p>
+                </div>
+            </div>
+
+
+            <div class="card adoptions-card mt-24">
+                <div class="card-header">User Details</div>
+                @using (Html.BeginForm("Adopt", "Home", FormMethod.Post))
+                {
+                    @Html.HiddenFor(m => m.Pet.PetID)
+                    <div>
+                        @Html.LabelFor(m => m.SelectedUserId, "User Name")
+                        <select id="UserId" name="SelectedUserId" class="form-control">
+                            <option value="">-- Select User --</option>
+                            @foreach (var u in Model.Users)
+                            {
+                                <option value="@u.UserID" data-phone="@u.PhoneNum">
+                                    @u.FirstName @u.LastName
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label for="PhoneId">Phone Number</label>
+                        <select id="PhoneId" class="form-control" disabled>
+                            <option value="">-- Select Phone --</option>
+                        </select>
+                    </div>
+                    <div><button type="submit" class="btn-primary" style="padding:10px;">Adopt Now</button></div>
+                }
+            </div>
         </div>
-        <div class="col-8">
-            <img src="@Url.Content(Model.Pet.PetImage)" alt="@Model.Pet.PetName" class="img-fluid rounded" />
+        <div class="rp-hero-right">
+            <div class="hero-card">
+                <div><img src="~/Images/@Model.Pet.PetImage" class="pet-img" /></div>
+            </div>
         </div>
-    </div>
-    <div>
-        <h4>My Story</h4>
-        <p>@Model.Pet.PetDescription</p>
     </div>
 </div>
 
 
-@using (Html.BeginForm("Adopt", "Home", FormMethod.Post))
-{
-    @Html.HiddenFor(m=>m.Pet.PetID)
-    <div>
-        @Html.LabelFor(m=>m.SelectedUserId, "User Name")
-        <select id="UserId" name="SelectedUserId" class="form-control">
-            <option value="">-- Select User --</option>
-            @foreach (var u in Model.Users)
-            {
-                <option value="@u.UserID" data-phone="@u.PhoneNum">
-                    @u.FirstName @u.LastName
-                </option>
-            }
-        </select>
-    </div>
-    <div>
-        <label for="PhoneId">Phone Number</label>
-        <select id="PhoneId" class="form-control" disabled>
-            <option value="">-- Select Phone --</option>
-        </select>
-    </div>
-    <div><button type="submit" class="btn btn-primary">Adopt Now</button></div>
-}
+
+
+
 @section scripts{
     <script>
         document.getElementById("UserId").addEventListener("change", function () {

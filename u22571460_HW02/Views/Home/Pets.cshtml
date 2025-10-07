@@ -3,59 +3,61 @@
     ViewBag.Title = "Pets";
 }
 
-<h2>Pets</h2>
 
-@using (Html.BeginForm("Pets", "Home", FormMethod.Get))
-{
-    <div class="row mb-4">
-        <div class="col-md-3">
-            @Html.LabelFor(m => m.SelectedTypeId, "Type")
-            @Html.DropDownListFor(m => m.SelectedTypeId, new SelectList(Model.Types, "PetTypeID", "TypeName", Model.SelectedTypeId), "All Types", new { @class = "form-control" })
+<div class="rp-page">
+    <div class="rp-strip" style="border-bottom: 1px solid black;"><strong>RescuePet Pty (Ltd)</strong></div>
+    @using (Html.BeginForm("Pets", "Home", FormMethod.Get))
+    {
+        <div class="row mb-4">
+            <div class="col-md-3">
+                @Html.LabelFor(m => m.SelectedTypeId, "Type")
+                @Html.DropDownListFor(m => m.SelectedTypeId, new SelectList(Model.Types, "PetTypeID", "TypeName", Model.SelectedTypeId), "All Types", new { @class = "form-control" })
+            </div>
+            <div class="col-md-3">
+                @Html.LabelFor(m => m.SelectedBreedId, "Breed")
+                @Html.DropDownListFor(m => m.SelectedBreedId, new SelectList(Model.Breeds, "BreedID", "BreedName", Model.SelectedBreedId), "All Breeds", new { @class = "form-control" })
+            </div>
+            <div class="col-md-3">
+                @Html.LabelFor(m => m.SelectedLocationId, "Location")
+                @Html.DropDownListFor(m => m.SelectedLocationId, new SelectList(Model.Locations, "LocationID", "LocationName", Model.SelectedLocationId), "All Locations", new { @class = "form-control" })
+            </div>
+            <div class="col-md-3">
+                <button type="submit" name="search" value="true" class="btn btn-primary">Search</button>
+                <a href="@Url.Action("Pets","Home")" class="btn btn-secondary">Clear</a>
+            </div>
         </div>
-        <div class="col-md-3">
-            @Html.LabelFor(m => m.SelectedBreedId, "Breed")
-            @Html.DropDownListFor(m => m.SelectedBreedId, new SelectList(Model.Breeds, "BreedID", "BreedName", Model.SelectedBreedId), "All Breeds", new { @class = "form-control" })
-        </div>
-        <div class="col-md-3">
-            @Html.LabelFor(m => m.SelectedLocationId, "Location")
-            @Html.DropDownListFor(m => m.SelectedLocationId, new SelectList(Model.Locations, "LocationID", "LocationName", Model.SelectedLocationId), "All Locations", new { @class = "form-control" })
-        </div>
-        <div class="col-md-3">
-            <button type="submit" name="search" value="true" class="btn btn-primary">Search</button>
-            <a href="@Url.Action("Pets","Home")" class="btn btn-secondary">Clear</a>
-        </div>
-    </div>
-}
-@if (Model.Pets != null && Model.Pets.Any())
-{
+    }
     <div class="row">
         @foreach (var p in Model.Pets)
         {
-            var img = p.PetImage;
             <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <img src="@img" class="card-img-top" />
-                    <div class="card-body">
-                        <h5 class="card-title">@p.PetName</h5>
-                        <p class="card-text">
-                            <strong>Type:</strong> @p.TypeName <br />
-                            <strong>Breed:</strong> @p.BreedName <br />
-                            <strong>Age:</strong> @p.Age <br />
-                            <strong>Weight:</strong> @p.PetWeight kg <br />
-                            <strong>Gender:</strong> @p.Gender <br />
-                            <strong>Location:</strong> @p.LocationName <br />
-                            <small class="text-muted">Posted by @p.PostedBy on @p.PostDate.ToString("yyyy-MM-dd")</small>
-                        </p>
-                        <p>@p.PetDescription</p>
+                <div class="card">
+                    <div style="border-bottom:1px solid black; text-align:center;font-size:24px;">@p.TypeName</div>
+                    <div>
+                        <div class="count-number" style="font-size:48px;">@p.PetName <small style="font-size:12px; color:gray; ">@p.BreedName</small></div>
                     </div>
+                    <div><img src="~/Images/@p.PetImage" class="pet-img" /></div>
+                    <div class="status-pill @(p.StatusName.Trim() == "Available" ? "ok" : "na")">
+                        @p.StatusName
+                    </div>
+                    <p class="card-text">
+                        <small class="text-muted">Posted by @p.PostedBy on @p.PostDate.ToString("yyyy-MM-dd")<br /></small>
+                        <strong>Weight:</strong> @p.PetWeight kg <br />
+                        <strong>Gender:</strong> @p.Gender <br />
+                        <strong>Location:</strong> @p.LocationName <br />
+                    </p>
+                    <p class="desc-title">Description</p>
+                    <p class="desc">@p.PetDescription</p>
+
+
                     <div class="card-footer">
                         @if (p.StatusName == "Available")
                         {
-                            @Html.ActionLink("Adopt", "Adopt", "Home", new { id = p.PetID }, new { @class = "btn btn-sm btn-primary" })
+                            @Html.ActionLink("Adopt", "Adopt", "Home", new { id = p.PetID }, new { @class = "btn-primary" })
                         }
                         else
                         {
-                            <button class="btn btn-sm btn-secondary" disabled>Already Adopted</button>
+                            <button class="btn-primary" style="background-color:grey" disabled>Already Adopted by </button>
                         }
 
                     </div>
@@ -65,8 +67,5 @@
         }
 
     </div>
-}
-else
-{
-    <div class="alert alert-info">No pets to show. Adjust filters and click <strong>Search</strong>.</div>
-}
+</div>
+

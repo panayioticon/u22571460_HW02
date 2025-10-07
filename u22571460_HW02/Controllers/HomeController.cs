@@ -68,18 +68,14 @@ namespace u22571460_HW02.Controllers
 
         }
 
-        public ActionResult Pets(PetViewModel vm, bool? search)
+        public ActionResult Pets(PetViewModel vm)
         {
 
 
             vm.Types = LoadTypes();
             vm.Locations = LoadLocations();
             vm.Breeds = LoadBreeds(vm.SelectedTypeId);
-
-            if (search == true)
-            {
-                vm.Pets = LoadPets(vm.SelectedTypeId, vm.SelectedBreedId, vm.SelectedLocationId);
-            }
+            vm.Pets = LoadPets(vm.SelectedTypeId, vm.SelectedBreedId, vm.SelectedLocationId);
             return View(vm);
         }
 

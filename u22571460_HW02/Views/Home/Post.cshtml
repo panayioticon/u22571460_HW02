@@ -3,13 +3,12 @@
     ViewBag.Title = "Post";
 }
 
-<h2>Post</h2>
-
-@using (Html.BeginForm("Post", "Home", FormMethod.Post))
-{
-    <div class="row">
-        <div class="col-2">
-            <div>
+<div class="rp-page">
+    @using (Html.BeginForm("Post", "Home", FormMethod.Post))
+    {
+        <div class="count-number" style="font-size: 48px; padding: 4px; border-bottom: 1px solid black;">User Details</div>
+        <div class="row" style="padding:12px;">
+            <div class="col-md-3">
                 @Html.LabelFor(m => m.SelectedUserId, "User Name")
                 <select id="UserId" name="SelectedUserId" class="form-control">
                     <option value="">-- Select User --</option>
@@ -21,84 +20,77 @@
                     }
                 </select>
             </div>
-        </div>
-        <div class="col-4">
-            @Html.LabelFor(m => m.Pet.PetName, "Pet Name")
-            @Html.TextBoxFor(m => m.Pet.PetName, new { @class = "form-control" })
-        </div>
-        <div class="col-6">
-            @Html.LabelFor(m => m.Pet.Age, "Age")
-            @Html.TextBoxFor(m => m.Pet.Age, new { @class = "form-control", type = "number", min = "0" })
-        </div>
-        <div>
-            @Html.LabelFor(m => m.Pet.PetDescription, "Description")
-            @Html.TextBoxFor(m => m.Pet.PetDescription, new { @class = "form-control" })
-        </div>
-
-        <div>
-            @Html.LabelFor(m => m.SelectedTypeId, "Type")
-            <select id="TypeId" name="SelectedTypeId" class="form-control">
-                <option value="">-- Select Type --</option>
-                @foreach (var t in Model.Types)
-                {
-                    <option value="@t.PetTypeID" @(Model.SelectedTypeId == t.PetTypeID ? "selected" : "")>
-                        @t.TypeName
-                    </option>
-                }
-            </select>
-        </div>
-
-
-
-    </div>
-    <div class="row">
-        <div class="col-1">
-            <div>
-                <label for="PhoneId">Phone Number</label>
-                <select id="PhoneId" class="form-control" disabled>
-                    <option value="">-- Select Phone --</option>
-                </select>
+            <div class="col-md-3">
+                    <label for="PhoneId">Phone Number</label>
+                    <select id="PhoneId" class="form-control" disabled>
+                        <option value="">-- Select Phone --</option>
+                    </select>
             </div>
         </div>
-        <div class="col-md-3">
-
-            <label for="BreedId" class="mt-2">Breed</label>
-            <select id="BreedId" name="SelectedBreedId" class="form-control" disabled>
-                <option value="">-- Select Breed --</option>
-            </select>
-
-            <select id="AllBreeds" style="display:none">
-                @foreach (var b in Model.Breeds)
-                {
-                    <option value="@b.BreedID" data-type="@b.PetTypeID">@b.BreedName</option>
-                }
-            </select>
+        <div class="count-number" style="font-size: 48px; padding: 4px; border-bottom: 1px solid black;">Pet Details</div>
+        <div class="row" style="padding:12px;">
+            <div class="col-md-3">
+                @Html.LabelFor(m => m.Pet.PetName, "Pet Name")
+                @Html.TextBoxFor(m => m.Pet.PetName, new { @class = "form-control"})
+            </div>
+            <div class="col-md-3">
+                @Html.LabelFor(m => m.Pet.Age, "Age")
+                @Html.TextBoxFor(m => m.Pet.Age, new { @class = "form-control", type = "number", min = "0" })
+            </div>
+            <div class="col-md-3">
+                @Html.LabelFor(m => m.Pet.PetWeight, "Weight")
+                @Html.TextBoxFor(m => m.Pet.PetWeight, new { @class = "form-control", type = "number", step = "0.1", min = "0" })
+            </div>
         </div>
+        <div class="row" style="padding:12px;">
+            <div class="col-md-3">
+                @Html.LabelFor(m => m.SelectedTypeId, "Type")
+                <select id="TypeId" name="SelectedTypeId" class="form-control">
+                    <option value="">-- Select Type --</option>
+                    @foreach (var t in Model.Types)
+                    {
+                        <option value="@t.PetTypeID" @(Model.SelectedTypeId == t.PetTypeID ? "selected" : "")>
+                            @t.TypeName
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="BreedId" class="mt-2">Breed</label>
+                <select id="BreedId" name="SelectedBreedId" class="form-control" disabled>
+                    <option value="">-- Select Breed --</option>
+                </select>
 
-        <div class="row">
+                <select id="AllBreeds" style="display:none">
+                    @foreach (var b in Model.Breeds)
+                    {
+                        <option value="@b.BreedID" data-type="@b.PetTypeID">@b.BreedName</option>
+                    }
+                </select>
+            </div>
             <div class="col-md-3">
                 @Html.LabelFor(m => m.SelectedLocationId, "Location")
                 @Html.DropDownListFor(m => m.SelectedLocationId, new SelectList(Model.Locations, "LocationID", "LocationName", Model.SelectedLocationId), "Select Location", new { @class = "form-control" })
             </div>
+
         </div>
-    </div>
-    <div class="col-md-3">
-        @Html.Label("Gender")
-        @Html.DropDownListFor(m => m.Pet.Gender,
-            new SelectList(Model.Genders),
-            "-- Select Gender --",
-            new { @class = "form-control", id = "Gender" })
-    </div>
+        <div class="row" style="padding:12px;">
+            <div class="col-md-3">
+                @Html.Label("Gender")
+                @Html.DropDownListFor(m => m.Pet.Gender,
+                    new SelectList(Model.Genders),
+                    "-- Select Gender --",
+                    new { @class = "form-control", id = "Gender" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Pet.PetDescription, "Description")
+                @Html.TextBoxFor(m => m.Pet.PetDescription, new { @class = "form-control" })
+            </div>
 
-    <div class="col-md-3">
-        @Html.LabelFor(m => m.Pet.PetWeight, "Weight")
-        @Html.TextBoxFor(m => m.Pet.PetWeight, new { @class = "form-control", type = "number", step = "0.1", min = "0" })
-    </div>
+        </div>
+    }
+</div>
 
-
-    <div><button type="submit" class="btn btn-success">Post</button></div>
-
-}
 @section scripts{
     <script>
         document.getElementById("UserId").addEventListener("change", function () {
