@@ -158,8 +158,10 @@
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="Images\bella.jpeg" />
+    <Content Include="Images\donate.jpeg" />
     <Content Include="Images\goldie.jpeg" />
     <Content Include="Images\homepage.jpeg" />
+    <Content Include="Images\image.png" />
     <Content Include="Images\koiro.jpeg" />
     <Content Include="Images\logo.jpg" />
     <Content Include="Images\lolo.jpeg" />
@@ -168,6 +170,7 @@
     <Content Include="Images\milo.jpeg" />
     <Content Include="Images\rocky.jpeg" />
     <Content Include="Images\sky.jpeg" />
+    <Content Include="Images\thankyou.jpg" />
     <Content Include="Images\whiskers.jpeg" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />

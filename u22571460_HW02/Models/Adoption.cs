@@ -13,4 +13,9 @@ namespace u22571460_HW02.Models
         public DateTime AdoptionDate { get; set; }
 
     }
+    public class Adopted
+    {
+        public int PetId{ get; set; }
+        public string UserName{ get; set; }
+    }
 }

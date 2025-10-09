@@ -115,7 +115,7 @@
     font-size: clamp(40px, 6vw, 72px);
     line-height: .9;
     font-weight: 800;
-    color: #e08a22;
+    color: darkorange;
 }
 
 .count-label {
@@ -128,7 +128,7 @@
 }
 
 .desc-title {
-    color: #e08a22;
+    color: darkorange;
     font-weight: 700;
     letter-spacing: .3px;
     margin-bottom: 6px;
@@ -183,3 +183,82 @@
         background: #eee;
         color: grey;
     }
+.grid-post {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    align-items: start;
+}
+ .donation-progress {
+    margin: 24px 0 8px;
+}
+
+ .track {
+    height: 40px;
+    background: #f1f5f9;
+    border: 2px solid #222;
+    border-radius: 999px;
+    overflow: hidden;
+}
+ .fill {
+    height: 100%;
+    width: 0;
+    background: #e08a22;
+    transition: width .6s ease;
+}
+
+ .meta {
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #374151;
+}
+.pet-info-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border:1px solid black;
+}
+
+    .pet-info-row div {
+        flex: 1 1 45%;
+        margin: 4px 0;
+    }
+
+    .pet-info-row i {
+        margin-right: 6px;
+    }
+
+@media (min-width: 768px) {
+    .pet-info-row div {
+        flex: 1 1 22%;
+    }
+}
+label {
+    display: block;
+    font-weight: 600;
+    color: darkorange;
+    margin-bottom: 6px;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+}
+input.form-control,
+select.form-control,
+textarea.form-control {
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+

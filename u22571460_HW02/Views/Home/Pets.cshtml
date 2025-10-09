@@ -8,64 +8,144 @@
     <div class="rp-strip" style="border-bottom: 1px solid black;"><strong>RescuePet Pty (Ltd)</strong></div>
     @using (Html.BeginForm("Pets", "Home", FormMethod.Get))
     {
+        if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger" role="alert">@ViewBag.Error</div>
+        }
+        if (ViewBag.Success != null)
+        {
+            <div class="alert alert-success" role="alert">@ViewBag.Success</div>
+        }
+
         <div class="row mb-4">
             <div class="col-md-3">
                 @Html.LabelFor(m => m.SelectedTypeId, "Type")
-                @Html.DropDownListFor(m => m.SelectedTypeId, new SelectList(Model.Types, "PetTypeID", "TypeName", Model.SelectedTypeId), "All Types", new { @class = "form-control" })
+                <select id="TypeId" name="SelectedTypeId" class="form-control">
+                    <option value="">-- Select Type --</option>
+                    @foreach (var t in Model.Types)
+                    {
+                        <option value="@t.PetTypeID" @(Model.SelectedTypeId == t.PetTypeID ? "selected" : "")>
+                            @t.TypeName
+                        </option>
+                    }
+                </select>
             </div>
             <div class="col-md-3">
-                @Html.LabelFor(m => m.SelectedBreedId, "Breed")
-                @Html.DropDownListFor(m => m.SelectedBreedId, new SelectList(Model.Breeds, "BreedID", "BreedName", Model.SelectedBreedId), "All Breeds", new { @class = "form-control" })
+                <label for="BreedId">Breed</label>
+                <select id="BreedId" name="SelectedBreedId" class="form-control">
+                    <option value="">-- Select Breed --</option>
+                </select>
+
+                <select id="AllBreeds" style="display:none">
+                    @foreach (var b in Model.Breeds)
+                    {
+                        <option value="@b.BreedID" data-type="@b.PetTypeID">@b.BreedName</option>
+                    }
+                </select>
             </div>
             <div class="col-md-3">
                 @Html.LabelFor(m => m.SelectedLocationId, "Location")
-                @Html.DropDownListFor(m => m.SelectedLocationId, new SelectList(Model.Locations, "LocationID", "LocationName", Model.SelectedLocationId), "All Locations", new { @class = "form-control" })
+                @Html.DropDownListFor(m => m.SelectedLocationId, new SelectList(Model.Locations, "LocationID", "LocationName", Model.SelectedLocationId), "--Select Location--", new { @class = "form-control" })
             </div>
-            <div class="col-md-3">
-                <button type="submit" name="search" value="true" class="btn btn-primary">Search</button>
-                <a href="@Url.Action("Pets","Home")" class="btn btn-secondary">Clear</a>
+            <div class="col-md-3 d-flex align-items-end gap-2">
+                <button type="submit" name="search" value="true" class=" btn-primary w-50">Search</button>
+                <a href="@Url.Action("Pets","Home")" class="btn-primary w-50 d-flex justify-content-center align-items-center" style="background-color:grey;">Clear</a>
             </div>
         </div>
     }
     <div class="row">
-        @foreach (var p in Model.Pets)
+        @if (Model.Pets != null && Model.Pets.Any())
         {
-            <div class="col-md-4 mb-4">
-                <div class="card">
-                    <div style="border-bottom:1px solid black; text-align:center;font-size:24px;">@p.TypeName</div>
-                    <div>
-                        <div class="count-number" style="font-size:48px;">@p.PetName <small style="font-size:12px; color:gray; ">@p.BreedName</small></div>
-                    </div>
-                    <div><img src="~/Images/@p.PetImage" class="pet-img" /></div>
-                    <div class="status-pill @(p.StatusName.Trim() == "Available" ? "ok" : "na")">
-                        @p.StatusName
-                    </div>
-                    <p class="card-text">
-                        <small class="text-muted">Posted by @p.PostedBy on @p.PostDate.ToString("yyyy-MM-dd")<br /></small>
-                        <strong>Weight:</strong> @p.PetWeight kg <br />
-                        <strong>Gender:</strong> @p.Gender <br />
-                        <strong>Location:</strong> @p.LocationName <br />
-                    </p>
-                    <p class="desc-title">Description</p>
-                    <p class="desc">@p.PetDescription</p>
+            foreach (var p in Model.Pets)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div style="border-bottom:1px solid black; text-align:center;font-size:24px;">@p.TypeName</div>
+                        <div>
+                            <div class="count-number" style="font-size:48px;">@p.PetName <small style="font-size:12px; color:gray; ">@p.BreedName</small></div>
+                        </div>
+                        <div><img src="~/Images/@p.PetImage" class="pet-img" /></div>
+                        <div class="status-pill @(p.StatusName.Trim() == "Available" ? "ok" : "na")">
+                            @p.StatusName
+                        </div>
+                        <div class="pet-info-row">
+                            <div><strong>Age:</strong><br /> @p.Age yrs</div>
+                            <div><strong>Weight:</strong> <br />@p.PetWeight kg</div>
+                            <div><strong>Gender:</strong><br /> @p.Gender</div>
+                            <div> <strong>Location:</strong><br /> @p.LocationName</div>
+                        </div>
+                        <small class="text-muted d-block mt-2">
+                            Posted by @p.PostedBy on @p.PostDate.ToString("yyyy-MM-dd")
+                        </small>
+                        <p class="desc-title mt-2">Description</p>
+                        <p class="desc">@p.PetDescription</p>
 
 
-                    <div class="card-footer">
-                        @if (p.StatusName == "Available")
-                        {
-                            @Html.ActionLink("Adopt", "Adopt", "Home", new { id = p.PetID }, new { @class = "btn-primary" })
-                        }
-                        else
-                        {
-                            <button class="btn-primary" style="background-color:grey" disabled>Already Adopted by </button>
-                        }
+                        <div class="card-footer">
+                            @if (p.StatusName == "Available")
+                            {
+                                @Html.ActionLink("View", "Adopt", "Home", new { id = p.PetID }, new { @class = "btn-primary" })
+                            }
+                            else
+                            {
+                                <button class="btn-primary" style="background-color:grey" disabled>Adopted by @p.AdoptedBy</button>
+                            }
 
+                        </div>
                     </div>
+
                 </div>
-
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center mt-5">
+                <h4>No pets found matching your search criteria</h4>
+                <p>Try adjusting your filters or <a href="@Url.Action("Pets","Home")">view all pets</a>.</p>
             </div>
         }
 
+
     </div>
 </div>
+@section scripts{
+    <script>
+        var type = document.getElementById("TypeId");
+        var breed = document.getElementById("BreedId");
+        var options = Array.prototype.slice.call(document.querySelectorAll("#AllBreeds option"));
+        var selectedBreedId = "@(Model.SelectedBreedId?.ToString() ?? "")";
 
+        function populateBreeds() {
+            var typeId = type.value;
+            breed.innerHTML = '<option value="">-- Select Breed --</option>';
+
+            options.forEach(function (opt) {
+                if (!typeId || opt.getAttribute("data-type") == typeId) {
+                    breed.appendChild(opt.cloneNode(true));
+                }
+            });
+
+            breed.disabled = false;
+
+            if (selectedBreedId) {
+                var match = Array.prototype.find.call(breed.options, function (o) {
+                    return o.value === selectedBreedId;
+                });
+                if (match) match.selected = true;
+            }
+        }
+
+        populateBreeds();
+
+        type.addEventListener("change", function () {
+            populateBreeds();
+        });
+
+
+
+    </script>
+    
+    
+    
+    
+    }

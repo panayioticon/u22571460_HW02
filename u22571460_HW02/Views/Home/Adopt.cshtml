@@ -6,52 +6,63 @@
 <div class="rp-page">
     <div class="rp-strip" style="border-bottom: 1px solid black;"><strong>RescuePet Pty (Ltd)</strong></div>
     <h1 class="count-number" style="text-align:center;">Hi, I'm @Model.Pet.PetName</h1>
-    <p class="rp-sub" style="text-align:center">I'm looking for a dream home</p>
+    <p class="rp-sub" style="text-align:center">@Model.Pet.BreedName</p>
     <div class="grid-hero">
         <div>
-            <div class="desc">
-                <div class="desc-title">My Story</div>
-                <p class="desc-body">
-                    @Model.Pet.PetDescription
-                </p>
+            <p class="desc-title mt-2">Description</p>
+            <p class="desc">@Model.Pet.PetDescription</p>
+
+            <div class="pet-info-row">
+                <div><strong>Age:</strong><br /> @Model.Pet.Age yrs</div>
+                <div><strong>Weight:</strong> <br />@Model.Pet.PetWeight kg</div>
+                <div><strong>Gender:</strong><br /> @Model.Pet.Gender</div>
+                <div> <strong>Location:</strong><br /> @Model.Pet.LocationName</div>
             </div>
+            <small class="text-muted d-block mt-2">
+                Posted by @Model.Pet.PostedBy on @Model.Pet.PostDate.ToString("yyyy-MM-dd")
+            </small>
 
-            <div class="count-row">
-                <div class="col-4">
-                    <p><strong>Location:</strong> @Model.Pet.LocationName</p>
-                    <p><strong>Age:</strong> @Model.Pet.Age</p>
-                    <p><strong>Weight:</strong> @Model.Pet.PetWeight kg</p>
-                    <p><strong>Gender:</strong> @Model.Pet.Gender</p>
-                </div>
-            </div>
-
-
-            <div class="card adoptions-card mt-24">
-                <div class="card-header">User Details</div>
-                @using (Html.BeginForm("Adopt", "Home", FormMethod.Post))
+            @using (Html.BeginForm("Adopt", "Home", FormMethod.Post))
+            {
+                if (ViewBag.Error != null)
                 {
-                    @Html.HiddenFor(m => m.Pet.PetID)
-                    <div>
-                        @Html.LabelFor(m => m.SelectedUserId, "User Name")
-                        <select id="UserId" name="SelectedUserId" class="form-control">
-                            <option value="">-- Select User --</option>
-                            @foreach (var u in Model.Users)
-                            {
-                                <option value="@u.UserID" data-phone="@u.PhoneNum">
-                                    @u.FirstName @u.LastName
-                                </option>
-                            }
-                        </select>
-                    </div>
-                    <div>
-                        <label for="PhoneId">Phone Number</label>
-                        <select id="PhoneId" class="form-control" disabled>
-                            <option value="">-- Select Phone --</option>
-                        </select>
-                    </div>
-                    <div><button type="submit" class="btn-primary" style="padding:10px;">Adopt Now</button></div>
+                    <div class="alert alert-danger" role="alert">@ViewBag.Error</div>
                 }
-            </div>
+                if (ViewBag.Success != null)
+                {
+                    <div class="alert alert-success" role="alert">@ViewBag.Success</div>
+                }
+
+                @Html.HiddenFor(m => m.Pet.PetID)
+                <div class="card adoptions-card" style="width:100%; display:block; max-width:800px;">
+                    <div class="card-header">User Details</div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.SelectedUserId, "User Name")
+                            <select id="UserId" name="SelectedUserId" class="form-control">
+                                <option value="">-- Select User --</option>
+                                @foreach (var u in Model.Users)
+                                {
+                                    <option value="@u.UserID" data-phone="@u.PhoneNum">
+                                        @u.FirstName @u.LastName
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="PhoneId">Phone Number</label>
+                            <select id="PhoneId" class="form-control" disabled>
+                                <option value="">-- Select Phone --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="display:flex; justify-content:flex-end; align-items:end;">
+                            <button type="submit" class="btn btn-primary" style="margin-top:20px;">Adopt</button>
+                        </div>
+                    </div>
+                </div>
+            }
         </div>
         <div class="rp-hero-right">
             <div class="hero-card">

@@ -21,6 +21,7 @@ namespace u22571460_HW02.Models
         public string BreedName { get; set; }
         public string LocationName { get; set; }
         public string PostedBy { get; set; }
+        public string AdoptedBy {  get; set; }
     }
 
 
@@ -53,7 +54,6 @@ namespace u22571460_HW02.Models
         public int SelectedUserId { get; set; }
         public List<PetUser> Users { get; set; } = new List<PetUser>();
 
-        //dropdowns
         public List<PetType> Types { get; set; }
         public List<Breed> Breeds { get; set; }
         public List<PetLocation> Locations { get; set; }

@@ -5,53 +5,84 @@
 @using (Html.BeginForm("Donate", "Home", FormMethod.Post))
 {
     <div class="rp-page">
+        @if (ViewBag.Error != null)
+        {
+        <div class="alert alert-danger" role="alert">@ViewBag.Error</div>
+        }
+        @if (ViewBag.Success != null)
+        {
+        <div class="alert alert-success" role="alert">@ViewBag.Success</div>
+        }
+
         <div class="rp-strip" style="border-bottom: 1px solid black;"><strong>RescuePet Pty (Ltd)</strong></div>
         <h1 class="count-number" style="text-align:center;">Donate Now!</h1>
         <p class="rp-sub" style="text-align:center">Help us reach our goal</p>
         <div class="grid-hero">
             <div class="rp-hero-right">
                 <div class="hero-card">
-                    <img src="~/Images/homepage.jpeg" alt="Happy dog" />
+                    <img src="~/Images/donate.jpeg" alt="Happy dog" />
                 </div>
             </div>
             <div>
                 <div class="desc">
                     <div class="desc-title">Why Donate?</div>
                     <p class="desc-body">
-                        At RescuePet, we believe every animal deserves a loving home. We connect caring adopters with pets in need — making the journey simple, transparent, and full of heart.
+                        Every contribution helps RescuePet continue giving abandoned, neglected, and homeless animals a second chance at life. Your donation funds vital care — food, shelter, vaccinations, and rehabilitation — ensuring each pet is healthy, loved, and ready for adoption. Even the smallest gift makes a big difference, helping us connect more pets with forever families and creating a kinder, more compassionate community.
                     </p>
                 </div>
-                <div class="card adoptions-card mt-24">
+                <div class="card adoptions-card" style="width:100%; display:block; max-width:800px;">
                     <div class="card-header">Donation Details</div>
-                    <div>
-                        @Html.LabelFor(m => m.SelectedUserId, "User Name")
-                        <select id="UserId" name="SelectedUserId" class="form-control">
-                            <option value="">-- Select User --</option>
-                            @foreach (var u in Model.Users)
-                            {
-                                <option value="@u.UserID" data-phone="@u.PhoneNum">
-                                    @u.FirstName @u.LastName
-                                </option>
-                            }
-                        </select>
+                    <div class="row">
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.SelectedUserId, "User Name")
+                            <select id="UserId" name="SelectedUserId" class="form-control">
+                                <option value="">-- Select User --</option>
+                                @foreach (var u in Model.Users)
+                                {
+                                    <option value="@u.UserID" data-phone="@u.PhoneNum">
+                                        @u.FirstName @u.LastName
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="PhoneId">Phone Number</label>
+                            <select id="PhoneId" class="form-control" disabled>
+                                <option value="">-- Select Phone --</option>
+                            </select>
+                        </div>
                     </div>
-                    <div>
-                        <label for="PhoneId">Phone Number</label>
-                        <select id="PhoneId" class="form-control" disabled>
-                            <option value="">-- Select Phone --</option>
-                        </select>
+                    <div class="row">
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.Donation.Amount, "Amount")
+                            @Html.TextBoxFor(m => m.Donation.Amount, new { @class = "form-control", type = "number" })
+                        </div>
+                        <div class="col-md-6" style="display:flex; justify-content:flex-end; align-items:end;">
+                            <button type="submit" class="btn btn-primary" style="margin-top:20px;">Donate</button>
+                        </div>
+
                     </div>
-                    <div>
-                        @Html.LabelFor(m => m.Donation.Amount, "Amount")
-                        @Html.TextBoxFor(m => m.Donation.Amount, new { @class = "form-control", type = "number" })
-                    </div>
-                    <div><button type="submit" class="btn btn-primary">Donate</button></div>
+
                 </div>
             </div>
 
         </div>
-
-
+        <div class="donation-progress">
+            <div class="track">
+                <div id="fill" class="fill" data-to="@Model.Percent"></div>
+            </div>
+            <div class="meta">
+                <div><strong>@Model.Percent%</strong> funded</div>
+                <div>Raised: R @Model.Total.ToString("N0") of R @Model.Goal.ToString("N0")</div>
+            </div>
+        </div>
+        <div id="goal" style="display:none; font-size:30px;" class="count-number">Goal Reached, thank you for your incredible support!</div>
+        <div class="hero-card"
+             style="max-height:350px; display:flex; justify-content:center; align-items:center;
+            margin:24px auto; width:100%; max-width:800px;">
+            <img src="~/Images/thankyou.jpg" alt="Happy dog"
+                 style="max-height:100%; width:auto; object-fit:contain; display:block;" />
+        </div>
     </div>
 }
 
@@ -74,7 +105,19 @@
 
             }
         });
+        (function () {
+            var fill = document.getElementById('fill');
+            if (!fill) return;
+            requestAnimationFrame(function () {
+                var to = parseInt(fill.dataset.to || "0", 10);
+                fill.style.width = Math.max(0, Math.min(100, to)) + "%";
 
+                if (to >= 100) {
+                    fill.style.backgroundColor = "green";
+                    document.getElementById("goal").style.display = "block";
+                }
+            });
+        })();
 
 
     </script>
